@@ -32,8 +32,12 @@ public static class JsonElementExtensions
             {
                 foreach (var item in x.Value.EnumerateArray())
                 {
-                    claims.Add(new Claim(x.Name, Stringify(item), ClaimValueTypes.String, issuer));
+                    claims.Add(new Claim(x.Name, Stringify(item), JsonClaimValueTypes.JsonArray, issuer));
                 }
+            }
+            else if (x.Value.ValueKind == JsonValueKind.Object)
+            {
+                claims.Add(new Claim(x.Name, Stringify(x.Value), JsonClaimValueTypes.Json, issuer));
             }
             else
             {
